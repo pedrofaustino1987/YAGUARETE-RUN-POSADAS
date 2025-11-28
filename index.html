@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaguarete Run Posadas</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            background-color: #121212;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Estilos para la navegación */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 1000;
+            background: url('header.png') center/cover no-repeat, rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.1);
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .menu li {
+            margin-left: 25px;
+        }
+
+        .menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+        }
+
+        .menu a:hover, .menu li.active a {
+            color: #FFA500;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFA500;
+            transition: width 0.3s;
+        }
+
+        .menu li.active a::after {
+            width: 100%;
+        }
+
+        /* Contenedor principal para las secciones */
+        .main-content-wrapper {
+            position: relative;
+            margin-top: 80px; /* Espacio para el header fijo */
+            flex-grow: 1; /* Hace que el contenedor ocupe el espacio restante */
+        }
+
+        /* Secciones Principales */
+        .page-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .page-section.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section con la misma medida que About */
+        .hero {
+            width: 100%; /* Ocupa todo el ancho de la pantalla */
+            height: 398px; /* Altura fija de 398px, igual que .about */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column; /* Contenido en columna */
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)), 
+                        url('yaguarete.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3rem; /* Tamaño de fuente más grande */
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem; /* Tamaño de fuente más grande */
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px; /* Padding normal */
+            background-color: #FFA500;
+            color: #000;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1rem; /* Tamaño de fuente normal */
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #fff;
+            color: #FFA500;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+        }
+
+        /* Sobre Nosotros Section con medida fija */
+        .about {
+            width: 100%; /* Ocupa todo el ancho de la pantalla */
+            height: 398px; /* Altura fija de 398px */
+            background-color: #1a1a1a;
+            overflow-y: auto; /* Barra de desplazamiento vertical */
+            overflow-x: hidden; /* Evita scroll horizontal */
+            border-top: 1px solid rgba(255, 165, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 165, 0, 0.3);
+        }
+
+        .about-content {
+            max-width: 1200px; /* Limita el ancho del texto para legibilidad */
+            margin: 0 auto; /* Centra el bloque de texto */
+            padding: 20px; /* Padding cómodo */
+        }
+
+        .about-content h1 {
+            font-size: 2rem; /* Tamaño de fuente más grande */
+            color: #FFA500;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1rem; /* Tamaño de fuente estándar */
+        }
+
+        .about-content h2 {
+            color: #FFA500;
+            margin: 20px 0 15px;
+            font-size: 1.5rem; /* Tamaño de fuente más grande */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-content ol {
+            list-style: none;
+            counter-reset: item;
+            padding-left: 0;
+            margin-bottom: 15px;
+        }
+
+        .about-content ol > li {
+            counter-increment: item;
+            margin-bottom: 12px;
+            padding-left: 40px;
+            position: relative;
+            color: #bbb;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .about-content ol > li:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-content ol > li::before {
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: #FFA500;
+            color: #000;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .about-content ol > li strong {
+            color: #fff;
+        }
+
+        .back-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #FFA500;
+            border: 2px solid #FFA500;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background-color: #FFA500;
+            color: #000;
+        }
+
+        /* Footer Principal */
+        footer {
+            background: url('footer.png') center/cover no-repeat;
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            margin-top: auto; /* Empuja el footer hacia abajo */
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            margin: 0 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #FFA500;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .join-herd {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #FFA500;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 20px 0;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+            }
+
+            .menu.active {
+                transform: translateX(0);
+            }
+
+            .menu li {
+                margin: 15px 0;
+            }
+
+            .logo-img {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .about {
+                height: 70vh; /* Más altura en móvil para mejor usabilidad */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo" id="home-link">
+                <img src="sinfondo.png" alt="Yaguarete Run Posadas" class="logo-img">
+                YAGUARETE RUN POSADAS
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="menu" id="menu">
+                <li class="active" id="nav-home"><a href="#">Início</a></li>
+                <li id="nav-about"><a href="#">Sobre Nosotros</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Eventos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenedor que envuelve las secciones de contenido -->
+    <div class="main-content-wrapper">
+        <!-- Sección de Inicio (Hero) -->
+        <section id="home" class="page-section hero">
+            <div class="hero-content">
+                <h1 class="hero-title">DESATA TU VELOCIDAD</h1>
+                <p class="hero-subtitle">Únete a la manada y descubre el corredor que llevas dentro</p>
+                <a href="#" class="cta-button">Comenzar Ahora</a>
+            </div>
+        </section>
+
+        <!-- Sección Sobre Nosotros -->
+        <section id="about" class="page-section about">
+            <div class="about-content">
+                <h1>Yaguarete Run Posadas: La Unión Hace la Pista</h1>
+                
+                <p>El pasado 10 de octubre de 2025 marcó el inicio de una nueva y entusiasta comunidad para los amantes del running en Posadas. El grupo Yaguarete Run Posadas nació de la simple pero poderosa idea de formalizar la pasión compartida por este deporte.</p>
+                
+                <p>La semilla de esta iniciativa fue sembrada por un grupo de amigos que se reunieron para un social run: Franco Benítez, Fernando Ale y Javier Espinoza. De esta reunión informal surgió la visión de ir más allá de las carreras individuales y crear un verdadero club de corredores.</p>
+                
+                <h2>Objetivos Clave del Grupo:</h2>
+                
+                <ol>
+                    <li><strong>Comunicación y Comunidad:</strong> Servir como plataforma para informar sobre próximas carreras, compartir la alegría de los logros (subiendo las fotos de los eventos) y mantener una comunicación fluida entre sus miembros.</li>
+                    <li><strong>Crecimiento y Pasión:</strong> Crear el propio club de corredores para sumar a más personas apasionadas por el running que busquen pertenecer a una manada organizada.</li>
+                    <li><strong>Solidaridad y Metas Mayores:</strong> Unir fuerzas para poder juntar fondos, realizar acciones solidarias, e inscribirse en carreras importantes, tanto dentro como fuera de la región.</li>
+                </ol>
+                
+                <p>En esencia, Yaguarete Run Posadas se erige bajo los valores de la unidad, el compañerismo y la alegría de compartir la ruta, buscando siempre pasarla genial.</p>
+                
+                <p>La convocatoria es clara y abierta a todos los corredores: <strong>¡LOS ESPERAMOS!</strong> a ser parte de esta nueva familia deportiva.</p>
+
+                <button class="back-button" id="back-to-home">
+                    <i class="fas fa-arrow-left"></i> Volver al Inicio
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer Principal -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="join-herd">Unirte a la manada</div>
+            <div class="copyright">© 2025 Yaguarete Run Posadas</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Funcionalidad de Navegación entre Secciones ---
+
+        // Obtener referencias a los elementos clave
+        const sections = document.querySelectorAll('.page-section');
+        const navLinks = {
+            home: document.getElementById('nav-home'),
+            about: document.getElementById('nav-about')
+        };
+        
+        // CORRECCIÓN: Obtener el enlace del menú "Início" y no solo el logo
+        const homeLink = document.getElementById('home-link'); // Logo
+        const homeMenuLink = document.getElementById('nav-home').querySelector('a'); // Enlace del menú
+        const aboutLink = document.getElementById('nav-about').querySelector('a');
+        const backToHomeBtn = document.getElementById('back-to-home');
+
+        // Función para mostrar una sección y ocultar las demás
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                if (section.id === sectionId) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+
+            // Actualizar el estado activo del menú
+            Object.keys(navLinks).forEach(key => {
+                if (key === sectionId) {
+                    navLinks[key].classList.add('active');
+                } else {
+                    navLinks[key].classList.remove('active');
+                }
+            });
+        }
+
+        // Event Listeners para la navegación
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('home');
+        });
+
+        // NUEVO: Event Listener para el enlace "Início" del menú
+        homeMenuLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('home');
+        });
+
+        aboutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('about');
+        });
+
+        backToHomeBtn.addEventListener('click', () => {
+            showSection('home');
+        });
+
+        // --- Funcionalidad del Menú Móvil ---
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('menu').classList.toggle('active');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+</html>
